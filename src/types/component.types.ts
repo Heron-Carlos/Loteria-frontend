@@ -16,9 +16,10 @@ export type NumberButtonProps = {
 
 export type SelectedNumbersPreviewProps = {
   selectedNumbers: number[];
+  maxSelections: number;
 };
 
-export type GameType = 'Mega' | 'Quina';
+export type GameType = 'Mega' | 'Quina' | 'Mega15';
 
 export type GameConfig = {
   type: GameType;

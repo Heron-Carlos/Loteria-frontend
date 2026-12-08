@@ -25,13 +25,18 @@ export const BetTableRow = ({
   onDelete,
 }: BetTableRowProps): JSX.Element => {
   const sortedNumbers = useMemo(() => sortNumbers(bet.selectedNumbers), [bet.selectedNumbers]);
-  const isMega = bet.gameType === 'Mega';
+  const isMegaFamily = bet.gameType === 'Mega' || bet.gameType === 'Mega15';
+  const numberSlots = Array.from({ length: 15 }, (_, i) => sortedNumbers[i]);
 
   return (
     <TableRow
       className={cn(
         'hover:bg-muted/50 transition-colors',
-        isMega ? 'bg-green-50/50' : 'bg-blue-50/50',
+        bet.gameType === 'Mega'
+          ? 'bg-green-50/50'
+          : bet.gameType === 'Mega15'
+            ? 'bg-lime-50/50'
+            : 'bg-blue-50/50',
         isSelected && 'bg-primary/5'
       )}
     >
@@ -46,13 +51,13 @@ export const BetTableRow = ({
       <TableCell className="font-medium">{index + 1}</TableCell>
       <TableCell className="font-medium">{formatPlayerNameForDisplay(bet.playerName)}</TableCell>
       <TableCell>
-        <Badge variant={isMega ? 'success' : 'default'}>
+        <Badge variant={isMegaFamily ? 'success' : 'default'}>
           {bet.gameType.toUpperCase()}
         </Badge>
       </TableCell>
-      {sortedNumbers.map((num: number) => (
-        <TableCell key={num} className="text-center font-semibold">
-          {formatSequentialNumber(num)}
+      {numberSlots.map((num: number | undefined, slotIndex: number) => (
+        <TableCell key={`${bet.id}-num-${slotIndex}`} className="text-center font-semibold">
+          {num !== undefined ? formatSequentialNumber(num) : ''}
         </TableCell>
       ))}
       <TableCell className="text-center">

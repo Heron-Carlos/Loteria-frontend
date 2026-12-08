@@ -14,6 +14,7 @@ export const usePartnerStats = ({
     pending: 0,
     mega: 0,
     quina: 0,
+    mega15: 0,
   });
   const [loading, setLoading] = useState(false);
 

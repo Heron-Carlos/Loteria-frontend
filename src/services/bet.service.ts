@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { IBetService } from '../interfaces/services.interface';
-import { Bet, CreateBetRequest, PaginatedBetsResponse } from '../types/bet.types';
+import { Bet, BetStats, CreateBetRequest, PaginatedBetsResponse } from '../types/bet.types';
 import { IAuthService } from '../interfaces/services.interface';
 import { addSequentialNumbersToDuplicateNames } from '../utils/bet.utils';
 
@@ -126,9 +126,9 @@ export class BetService implements IBetService {
     await axios.delete(`${API_URL}/${betId}`, { headers });
   }
 
-  async getPartnerStats(_partnerId: string): Promise<{ total: number; paid: number; pending: number; mega: number; quina: number }> {
+  async getPartnerStats(_partnerId: string): Promise<BetStats> {
     const headers = this.authService.getAuthHeader();
-    const response = await axios.get<{ total: number; paid: number; pending: number; mega: number; quina: number }>(`${API_URL}/partner/stats`, {
+    const response = await axios.get<BetStats>(`${API_URL}/partner/stats`, {
       headers,
     });
     return response.data;

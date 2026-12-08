@@ -6,6 +6,7 @@ type Stats = {
   pending: number;
   mega: number;
   quina: number;
+  mega15: number;
 };
 
 type StatsCardsProps = {
@@ -14,7 +15,7 @@ type StatsCardsProps = {
 
 export const StatsCards = ({ stats }: StatsCardsProps): JSX.Element => {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
       <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white border-0">
         <CardContent className="p-4">
           <div className="text-sm font-medium opacity-90">Total</div>
@@ -39,6 +40,12 @@ export const StatsCards = ({ stats }: StatsCardsProps): JSX.Element => {
           <div className="text-2xl font-bold mt-1">{stats.mega}</div>
         </CardContent>
       </Card>
+      <Card className="bg-gradient-to-br from-lime-500 to-lime-600 text-white border-0">
+        <CardContent className="p-4">
+          <div className="text-sm font-medium opacity-90">Mega15</div>
+          <div className="text-2xl font-bold mt-1">{stats.mega15}</div>
+        </CardContent>
+      </Card>
       <Card className="bg-gradient-to-br from-cyan-500 to-cyan-600 text-white border-0">
         <CardContent className="p-4">
           <div className="text-sm font-medium opacity-90">Quina</div>
@@ -48,4 +55,3 @@ export const StatsCards = ({ stats }: StatsCardsProps): JSX.Element => {
     </div>
   );
 };
-

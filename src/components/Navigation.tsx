@@ -17,6 +17,16 @@ export const Navigation = (): JSX.Element => {
           Mega
         </Link>
         <Link
+          to="/mega15"
+          className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+            location.pathname === '/mega15'
+              ? 'bg-lime-600 text-white'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }`}
+        >
+          Mega15
+        </Link>
+        <Link
           to="/quina"
           className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
             location.pathname === '/quina'

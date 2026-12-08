@@ -1,7 +1,7 @@
 export type Bet = {
   id: string;
   playerName: string;
-  gameType: 'Mega' | 'Quina';
+  gameType: 'Mega' | 'Quina' | 'Mega15';
   selectedNumbers: number[];
   isPaid: boolean;
   partnerId: string;
@@ -9,7 +9,7 @@ export type Bet = {
 
 export type CreateBetRequest = {
   playerName: string;
-  gameType: 'Mega' | 'Quina';
+  gameType: 'Mega' | 'Quina' | 'Mega15';
   selectedNumbers: number[];
   partnerId: string;
 };
@@ -28,4 +28,5 @@ export type BetStats = {
   pending: number;
   mega: number;
   quina: number;
+  mega15: number;
 };

@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { formatSequentialNumber } from '../utils/bet.utils';
 import { SelectedNumbersPreviewProps } from '../types/component.types';
 
-export const SelectedNumbersPreview = memo<SelectedNumbersPreviewProps>(({ selectedNumbers }) => {
+export const SelectedNumbersPreview = memo<SelectedNumbersPreviewProps>(({ selectedNumbers, maxSelections }) => {
   const sortedNumbers = useMemo(
     () => [...selectedNumbers].sort((a, b) => a - b),
     [selectedNumbers]
@@ -21,7 +21,7 @@ export const SelectedNumbersPreview = memo<SelectedNumbersPreviewProps>(({ selec
   return (
     <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gray-50 rounded-lg border border-gray-200">
       <p className="text-xs sm:text-sm font-semibold text-gray-700 mb-2 text-center sm:text-left">
-        Números selecionados ({sortedNumbers.length}/10):
+        Números selecionados ({sortedNumbers.length}/{maxSelections}):
       </p>
       <div className="flex flex-wrap gap-1.5 sm:gap-2 justify-center sm:justify-start">
         {sortedNumbers.map((num) => (

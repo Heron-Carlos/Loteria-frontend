@@ -47,8 +47,9 @@ npm run preview
 ## Funcionalidades
 
 - **Login/Autenticação**: Sistema de autenticação JWT
-- **Mega Bet**: Criação de apostas da Mega (60 números, 10 selecionados)
-- **Quina Bet**: Criação de apostas da Quina (80 números, 10 selecionados)
+- **Mega Bet**: Criação de apostas da Mega (60 números, 10 selecionados) — `/mega`
+- **Mega15 Bet**: Criação de apostas da Mega15 (60 números, 15 selecionados) — `/mega15`
+- **Quina Bet**: Criação de apostas da Quina (80 números, 10 selecionados) — `/quina`
 - **Lista de Apostas**: Visualização e remoção de apostas locais
 - **Exportação Excel**: Exportação de apostas para Excel
 - **Envio de Apostas**: Envio em lote para o backend

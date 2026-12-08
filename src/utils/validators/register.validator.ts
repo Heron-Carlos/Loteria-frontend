@@ -9,6 +9,7 @@ type ValidateRegisterFormParams = {
   confirmPassword: string;
   megaSigla: string;
   quinaSigla: string;
+  mega15Sigla: string;
 };
 
 export const validateRegisterForm = ({
@@ -17,8 +18,16 @@ export const validateRegisterForm = ({
   confirmPassword,
   megaSigla,
   quinaSigla,
+  mega15Sigla,
 }: ValidateRegisterFormParams): RegisterValidationResult => {
-  if (!username.trim() || !password.trim() || !confirmPassword.trim() || !megaSigla.trim() || !quinaSigla.trim()) {
+  if (
+    !username.trim() ||
+    !password.trim() ||
+    !confirmPassword.trim() ||
+    !megaSigla.trim() ||
+    !quinaSigla.trim() ||
+    !mega15Sigla.trim()
+  ) {
     return {
       isValid: false,
       error: 'Preencha todos os campos.',
@@ -53,9 +62,15 @@ export const validateRegisterForm = ({
     };
   }
 
+  if (mega15Sigla.length > 10) {
+    return {
+      isValid: false,
+      error: 'A sigla da Mega15 deve ter no máximo 10 caracteres.',
+    };
+  }
+
   return {
     isValid: true,
     error: null,
   };
 };
-

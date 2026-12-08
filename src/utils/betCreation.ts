@@ -4,7 +4,7 @@ import { normalizePlayerName } from './formatName';
 
 type CreateBetParams = {
   playerName: string;
-  gameType: 'Mega' | 'Quina';
+  gameType: 'Mega' | 'Quina' | 'Mega15';
   selectedNumbers: number[];
   partnerId: string;
 };
