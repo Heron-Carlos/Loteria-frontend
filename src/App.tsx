@@ -4,6 +4,7 @@ import { BetService } from './services/bet.service';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { MegaBetPage } from './pages/MegaBetPage';
+import { Mega15BetPage } from './pages/Mega15BetPage';
 import { QuinaBetPage } from './pages/QuinaBetPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { PaymentInfoManagementPage } from './pages/PaymentInfoManagementPage';
@@ -32,12 +33,20 @@ const App = (): JSX.Element => {
         element={<MegaBetPage betService={betService} authService={authService} />}
       />
       <Route
+        path="/mega15"
+        element={<Mega15BetPage betService={betService} authService={authService} />}
+      />
+      <Route
         path="/quina"
         element={<QuinaBetPage betService={betService} authService={authService} />}
       />
       <Route
         path="/:partnerUsername/mega"
         element={<MegaBetPage betService={betService} authService={authService} />}
+      />
+      <Route
+        path="/:partnerUsername/mega15"
+        element={<Mega15BetPage betService={betService} authService={authService} />}
       />
       <Route
         path="/:partnerUsername/quina"

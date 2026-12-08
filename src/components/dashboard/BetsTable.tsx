@@ -40,7 +40,7 @@ const BetTableSkeleton = (): JSX.Element => (
         <TableCell>
           <Skeleton className="h-6 w-16" />
         </TableCell>
-        {Array.from({ length: 10 }).map((_, i) => (
+        {Array.from({ length: 15 }).map((_, i) => (
           <TableCell key={i}>
             <Skeleton className="h-4 w-8 mx-auto" />
           </TableCell>
@@ -58,7 +58,7 @@ const BetTableSkeleton = (): JSX.Element => (
 
 const EmptyState = ({ filteredGameType }: { filteredGameType: string | null }): JSX.Element => (
   <TableRow>
-    <TableCell colSpan={16} className="text-center py-12">
+    <TableCell colSpan={21} className="text-center py-12">
       <div className="flex flex-col items-center gap-2 text-muted-foreground">
         <span className="opacity-50">
           <FilterIcon />
@@ -105,7 +105,7 @@ export const BetsTable = ({
             <TableHead className="w-12">#</TableHead>
             <TableHead>Jogador</TableHead>
             <TableHead>Jogo</TableHead>
-            <TableHead colSpan={10} className="text-center">
+            <TableHead colSpan={15} className="text-center">
               Números Selecionados
             </TableHead>
             <TableHead className="text-center">Status</TableHead>

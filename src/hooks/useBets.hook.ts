@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Bet } from '../types/bet.types';
 import { IBetService } from '../interfaces/services.interface';
 
-export const useBets = (betService: IBetService, gameType?: 'Mega' | 'Quina') => {
+export const useBets = (betService: IBetService, gameType?: 'Mega' | 'Quina' | 'Mega15') => {
   const [bets, setBets] = useState<Bet[]>([]);
   const gameTypeRef = useRef(gameType);
 

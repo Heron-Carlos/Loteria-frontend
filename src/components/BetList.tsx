@@ -23,6 +23,13 @@ const getColorClasses = (gameType: string): {
       badge: 'bg-green-500',
     };
   }
+  if (gameType === 'Mega15') {
+    return {
+      bg: 'bg-lime-50',
+      border: 'border-lime-600',
+      badge: 'bg-lime-600',
+    };
+  }
   return {
     bg: 'bg-blue-50',
     border: 'border-blue-500',

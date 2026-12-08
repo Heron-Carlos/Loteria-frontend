@@ -67,7 +67,12 @@ export const BetPage = ({ betService, authService, gameConfig, filteredPartner, 
     return filterValidPartners(partners);
   }, [partners, filteredPartner, isDefaultRoute]);
 
-  const partnerSiglaKey = gameConfig.type === 'Mega' ? 'megaSigla' : 'quinaSigla';
+  const partnerSiglaKey =
+    gameConfig.type === 'Mega'
+      ? 'megaSigla'
+      : gameConfig.type === 'Mega15'
+        ? 'mega15Sigla'
+        : 'quinaSigla';
 
   useEffect(() => {
     if (validPartners.length > 0 && !selectedPartnerId) {
@@ -237,7 +242,7 @@ export const BetPage = ({ betService, authService, gameConfig, filteredPartner, 
               />
             </div>
 
-            <SelectedNumbersPreview selectedNumbers={selectedNumbers} />
+            <SelectedNumbersPreview selectedNumbers={selectedNumbers} maxSelections={gameConfig.maxSelections} />
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
               <Button

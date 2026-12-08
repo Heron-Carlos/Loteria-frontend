@@ -6,6 +6,7 @@ type Stats = {
   pending: number;
   mega: number;
   quina: number;
+  mega15: number;
 };
 
 export const calculateStats = (bets: Bet[]): Stats => {
@@ -14,8 +15,9 @@ export const calculateStats = (bets: Bet[]): Stats => {
   const pending = total - paid;
   const mega = bets.filter((bet: Bet) => bet.gameType === 'Mega').length;
   const quina = bets.filter((bet: Bet) => bet.gameType === 'Quina').length;
+  const mega15 = bets.filter((bet: Bet) => bet.gameType === 'Mega15').length;
 
-  return { total, paid, pending, mega, quina };
+  return { total, paid, pending, mega, quina, mega15 };
 };
 
 export const filterBetsByGameType = (

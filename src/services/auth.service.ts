@@ -84,7 +84,7 @@ export class AuthService implements IAuthService {
     return [];
   }
 
-  async getPartnerByUsername(username: string, gameType: 'Mega' | 'Quina'): Promise<Partner | null> {
+  async getPartnerByUsername(username: string, gameType: 'Mega' | 'Quina' | 'Mega15'): Promise<Partner | null> {
     try {
       const response = await axios.get<Partner>(`${API_URL}/partners/${username}`, {
         params: { gameType },

@@ -6,7 +6,7 @@ const DEFAULT_PARTNER_USERNAME = 'jorgeermelindo';
 export const fetchPartnerByUsername = async (
   authService: IAuthService,
   username: string | undefined,
-  gameType: 'Mega' | 'Quina'
+  gameType: 'Mega' | 'Quina' | 'Mega15'
 ): Promise<Partner | null> => {
   const targetUsername = username ?? DEFAULT_PARTNER_USERNAME;
   const partner = await authService.getPartnerByUsername(targetUsername, gameType);

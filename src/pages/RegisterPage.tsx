@@ -17,6 +17,7 @@ export const RegisterPage = ({ authService }: RegisterPageProps): JSX.Element =>
   const [confirmPassword, setConfirmPassword] = useState('');
   const [megaSigla, setMegaSigla] = useState('');
   const [quinaSigla, setQuinaSigla] = useState('');
+  const [mega15Sigla, setMega15Sigla] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleUsernameChangeCallback = useCallback((e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -39,11 +40,22 @@ export const RegisterPage = ({ authService }: RegisterPageProps): JSX.Element =>
     handleSiglaChange(e, setQuinaSigla);
   }, []);
 
+  const handleMega15SiglaChangeCallback = useCallback((e: React.ChangeEvent<HTMLInputElement>): void => {
+    handleSiglaChange(e, setMega15Sigla);
+  }, []);
+
   const handleSubmit = useCallback(
     async (e: FormEvent<HTMLFormElement>): Promise<void> => {
       e.preventDefault();
 
-      const validation = validateRegisterForm({ username, password, confirmPassword, megaSigla, quinaSigla });
+      const validation = validateRegisterForm({
+        username,
+        password,
+        confirmPassword,
+        megaSigla,
+        quinaSigla,
+        mega15Sigla,
+      });
       if (!validation.isValid) {
         toast.error(validation.error || 'Erro de validação.');
         return;
@@ -57,6 +69,7 @@ export const RegisterPage = ({ authService }: RegisterPageProps): JSX.Element =>
           role: 'Partner',
           megaSigla: megaSigla.trim(),
           quinaSigla: quinaSigla.trim(),
+          mega15Sigla: mega15Sigla.trim(),
         });
         toast.success('Usuário registrado com sucesso!');
         navigate('/admin/dashboard');
@@ -67,7 +80,7 @@ export const RegisterPage = ({ authService }: RegisterPageProps): JSX.Element =>
         setLoading(false);
       }
     },
-    [username, password, confirmPassword, megaSigla, quinaSigla, authService, navigate]
+    [username, password, confirmPassword, megaSigla, quinaSigla, mega15Sigla, authService, navigate]
   );
 
   return (
@@ -143,6 +156,19 @@ export const RegisterPage = ({ authService }: RegisterPageProps): JSX.Element =>
                 placeholder="Ex: JE"
                 value={quinaSigla}
                 onChange={handleQuinaSiglaChangeCallback}
+                disabled={loading}
+                maxLength={10}
+                className="h-11 uppercase"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="mega15Sigla">Sigla Mega15</Label>
+              <Input
+                id="mega15Sigla"
+                type="text"
+                placeholder="Ex: JE15"
+                value={mega15Sigla}
+                onChange={handleMega15SiglaChangeCallback}
                 disabled={loading}
                 maxLength={10}
                 className="h-11 uppercase"

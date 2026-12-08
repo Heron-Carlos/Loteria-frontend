@@ -42,18 +42,21 @@ export const ExportMenu = ({ onExport, hasBets }: ExportMenuProps): JSX.Element 
   const exportOptions: ExportOption[] = [
     { label: '📊 Todas as Apostas' },
     { label: '🎰 Todas Mega', gameType: 'Mega' },
+    { label: '🎰 Todas Mega15', gameType: 'Mega15' },
     { label: '🎯 Todas Quina', gameType: 'Quina' },
   ];
 
   const exportPendingOptions: ExportOption[] = [
     { label: '⏳ Pendentes (Todas)', isPaid: false },
     { label: '⏳ Pendentes Mega', gameType: 'Mega', isPaid: false },
+    { label: '⏳ Pendentes Mega15', gameType: 'Mega15', isPaid: false },
     { label: '⏳ Pendentes Quina', gameType: 'Quina', isPaid: false },
   ];
 
   const exportPaidOptions: ExportOption[] = [
     { label: '✅ Pagas (Todas)', isPaid: true },
     { label: '✅ Pagas Mega', gameType: 'Mega', isPaid: true },
+    { label: '✅ Pagas Mega15', gameType: 'Mega15', isPaid: true },
     { label: '✅ Pagas Quina', gameType: 'Quina', isPaid: true },
   ];
 
